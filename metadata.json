@@ -1,0 +1,6 @@
+{
+  "name": "PlayStation Gaming",
+  "description": "Ultra-premium futuristic gaming zone in Tohana, Haryana, offering next-gen PS5 and PS4 experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

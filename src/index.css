@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom glow colors and animations */
+  --color-ps-blue: #003087;
+  --color-ps-light-blue: #0070d1;
+  --color-neon-purple: #9d4edd;
+  --color-neon-pink: #ff007f;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-red: #ff3333;
+  --color-neon-green: #39ff14;
+
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-scanline: scanline 8s linear infinite;
+  --animate-grid-move: grid-move 20s linear infinite;
+  --animate-laser-sweep: laser-sweep 4s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 112, 209, 0.6), 0 0 20px rgba(0, 112, 209, 0.4);
+    box-shadow: 0 0 15px rgba(0, 112, 209, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.8), 0 0 35px rgba(0, 240, 255, 0.6);
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 40px;
+  }
+}
+
+@keyframes laser-sweep {
+  0% {
+    transform: translateX(-100%) rotate(12deg);
+  }
+  50% {
+    transform: translateX(100%) rotate(-12deg);
+  }
+  100% {
+    transform: translateX(-100%) rotate(12deg);
+  }
+}
+
+/* Custom styles for glowing objects */
+.text-neon-blue {
+  text-shadow: 0 0 8px #0070d1, 0 0 15px rgba(0, 112, 209, 0.5);
+}
+.text-neon-cyan {
+  text-shadow: 0 0 8px #00f0ff, 0 0 15px rgba(0, 240, 255, 0.5);
+}
+.text-neon-pink {
+  text-shadow: 0 0 8px #ff007f, 0 0 15px rgba(255, 0, 127, 0.5);
+}
+.text-neon-purple {
+  text-shadow: 0 0 8px #9d4edd, 0 0 15px rgba(157, 78, 221, 0.5);
+}
+
+.box-neon-blue {
+  box-shadow: 0 0 15px rgba(0, 112, 209, 0.4), inset 0 0 10px rgba(0, 112, 209, 0.2);
+}
+.box-neon-pink {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.4), inset 0 0 10px rgba(255, 0, 127, 0.2);
+}
+.box-neon-purple {
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.4), inset 0 0 10px rgba(157, 78, 221, 0.2);
+}
+.box-neon-cyan {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050508;
+}
+::-webkit-scrollbar-thumb {
+  background: #111827;
+  border-radius: 4px;
+  border: 2px solid #000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0070d1;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(10, 10, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.neon-cyan {
+  box-shadow: 0 0 15px rgba(0, 242, 255, 0.3), inset 0 0 5px rgba(0, 242, 255, 0.2);
+  border-color: rgba(0, 242, 255, 0.5) !important;
+}
+
+.neon-purple {
+  box-shadow: 0 0 15px rgba(188, 19, 254, 0.3), inset 0 0 5px rgba(188, 19, 254, 0.2);
+  border-color: rgba(188, 19, 254, 0.5) !important;
+}
+
+.neon-pink {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.3), inset 0 0 5px rgba(255, 0, 127, 0.2);
+  border-color: rgba(255, 0, 127, 0.5) !important;
+}
+
+.ps-symbol {
+  font-size: 2rem;
+  opacity: 0.2;
+  font-weight: bold;
+}
+
+.pricing-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terminal-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 4px;
+  color: #00f2ff;
+  font-size: 12px;
+  outline: none;
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(18, 16, 16, 0) 1px, transparent 0), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.glass-panel-hover:hover {
+  background: rgba(15, 15, 28, 0.8);
+  border-color: rgba(0, 112, 209, 0.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 112, 209, 0.25);
+}
+
